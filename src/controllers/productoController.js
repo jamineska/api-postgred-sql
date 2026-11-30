@@ -1,5 +1,8 @@
+import { productModel } from "../models/productoModel";
+
 export const getAllProducts = async (req, resp) => {
     try {
+        productModel.findAllProducts();
         //llamada a bbdd
         return resp.status(200).json({
         ok: true,
@@ -17,6 +20,7 @@ export const getAllProducts = async (req, resp) => {
 
 export const getAProductById = async  (req, resp) => {
     try {
+        productModel.findProductById();
         //llama la bbdd y le solicita un producto por id
         return resp.status(200).json ({
             ok:true,
@@ -35,6 +39,7 @@ export const getAProductById = async  (req, resp) => {
 
 export const creatAproduct = async (req, resp) => {
     try {
+        productModel.creatProduct();
         //{llama la bbdd y le solicita un producto para crear id}
         const existe = false;
         if (existe) {
@@ -60,6 +65,7 @@ export const creatAproduct = async (req, resp) => {
 
 export const updateProduct = async (req, resp)=> {
     try {
+        productModel.updateById();
         //{id:1, nombre:'producto1', descripcion:'descripción de producto'}
          //{llama la bbdd y le solicita un producto por id}        
         const existe = false;
@@ -84,7 +90,8 @@ export const updateProduct = async (req, resp)=> {
 };
 
 export const deleteProductById = async (req, resp) => {
-    try { 
+    try {
+        productModel.deleteAProductsById(); 
         //{id:1, nombre:'producto1', descripcion:'descripción de producto'}
         //{llama la bbdd y le solicita un producto por id}        
         const existe = false;
