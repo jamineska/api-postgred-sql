@@ -1,5 +1,5 @@
 import { servicioQueries } from "../bbdd/consultaServicios.js";
-import pool from "../config/pgConnect.js";
+import {pool} from "../config/pgConnect.js";
 
 export const servicioModel = {
     //getAllService

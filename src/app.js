@@ -21,5 +21,5 @@ app.use('/api/v1', productosRouter)
 
 
 app.listen(port,() => {
-    console.log(`servidor a la escucha del puerto $(port)`);
+    console.log(`servidor a la escucha del puerto ${port}`);
 })
