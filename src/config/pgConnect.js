@@ -1,14 +1,13 @@
 //importamos pg desestructurando pool
 import {Pool} from 'pg';
-
 //vamos a instanciar
-// obs: en producción, estos datos deben guardarse en un archivo .env
 export const pool = new Pool({
-  user: "postgres",
-  host: "127.0.0.1",
-  database: "api_node_pg",
-  password: "123456",
-  port: 5432 // Puerto por defecto de PostgreSQL(docker)
+  // obs: en producción, estos datos deben guardarse en un archivo .env
+  user: process.env.USER,
+  host: process.env.HOST,
+  database: process.env.DATABASE,
+  password: process.env.PASSWORD,
+  port: process.env.DB_PORT // Puerto por defecto de PostgreSQL(docker)
 });
 
 /*

@@ -1,16 +1,15 @@
 export const servicioQueries = {
     getAllService: `SELECT* FROM servicios ORDER BY ID ASC`,
 
-    getAServiceById: `SELECT FROM servicios
+    getAServiceById: `SELECT* FROM servicios
                     WHERE id =$1`,
 
-    creatAService: `INSERT INTO (nombre, descripcion)
+    creatAService: `INSERT INTO servicios (nombre, descripcion)
                     VALUES ($1, $2)
                     RETURNING*`,
 
-    updateAService: `UP DATE servicios
-                    SET (nombre, descripcion)
-                    VALUES ($1, $2)
+    updateAService: `UPDATE servicios
+                    SET nombre = $1, descripcion = $2
                     WHERE id = $3
                     RETURNING*`,
 

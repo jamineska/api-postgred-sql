@@ -2,11 +2,12 @@ import { productModel } from "../models/productoModel";
 
 export const getAllProducts = async (req, resp) => {
     try {
-        productModel.findAllProducts();
         //llamada a bbdd
+        const productos = await productModel.findAllProducts();
         return resp.status(200).json({
         ok: true,
-        msg: 'recibiendo todos los productos...'
+        msg: 'recibiendo todos los productos...',
+        data: productos
         });
     }catch (error) {
         //llamada a bbdd
@@ -20,8 +21,16 @@ export const getAllProducts = async (req, resp) => {
 
 export const getAProductById = async  (req, resp) => {
     try {
-        productModel.findProductById();
-        //llama la bbdd y le solicita un producto por id
+        const {id} = req.params; 
+        //llama la bbdd y le solicita un producto por id               
+        const producto = await productModel.findProductById(id);        
+       
+        if (!producto) {
+            return resp.status(404).json({
+                ok: false,
+                msg: 'El producto no existe...'
+            });
+        }
         return resp.status(200).json ({
             ok:true,
             msg:'recibiendo un producto'
@@ -31,31 +40,35 @@ export const getAProductById = async  (req, resp) => {
         //llamada a bbdd
         return resp.status(500).json ({
             ok:false,
-            msg: 'Error de servidor, póngase en contacto con el servidor...'
+            msg: 'Error de servidor, póngase en contacto con el administrador...'
     
         });
     }    
 };
 
 export const creatAproduct = async (req, resp) => {
-    try {
-        productModel.creatProduct();
-        //{llama la bbdd y le solicita un producto para crear id}
-        const existe = false;
-        if (existe) {
-            return resp.status(401).json({
+    try { 
+        //{llama la bbdd y le solicita un producto para crear id}  
+        const { nombre, descripcion } = req.body;
+
+        if (!nombre || !descripcion) {
+            return resp.status(400).json({
                 ok: false,
-                msg:'El producto ya existe...'
+                msg: 'El nombre y la descripción son obligatorios...'
             });
-        }
-        return resp.status(200).json({
+        }        
+       
+        const nuevoProducto = await productModel.creatProduct(nombre, descripcion);              
+        return resp.status(201).json({
             ok: true,
-            msg: 'creando un producto...'
-        });
-        
-    }
-    catch (error){
+            msg: 'Producto creado correctamente...',
+            data: nuevoProducto
+        });    
+    }catch (error){
         //llamada a bbdd
+        console.log(error);
+        //'23505'error de duplicado en pgAdm.(https://www.postgresql.org/docs/current/errcodes-appendix.html). preguntar al profesor.
+        /*if (error.code === '23505') {*/
         return resp.status(500).json ({
             ok: false,
             msg: 'Error de servidor, póngase en contacto con el administrador...'
@@ -65,22 +78,25 @@ export const creatAproduct = async (req, resp) => {
 
 export const updateProduct = async (req, resp)=> {
     try {
-        productModel.updateById();
         //{id:1, nombre:'producto1', descripcion:'descripción de producto'}
-         //{llama la bbdd y le solicita un producto por id}        
-        const existe = false;
-        if (existe) {
-            return resp.status(401).json({
+        const { id } = req.params;
+        const { nombre, descripcion } = req.body; 
+        //{llama la bbdd y le solicita un producto por id}        
+        const productoActualizado = await productModel.updateById(id, nombre, descripcion);
+      
+       
+        if (!productoActualizado) {
+            return resp.status(404).json({
                 ok: false,
-                msg: 'El producto no existe...'
+                msg: 'El producto no existe...',
             });
         }
         return resp.status(200).json({
             ok: true,
-            msg:'actualizando un producto...'
+            msg:'actualizando un producto...',
+            data: productoActualizado
         });
-    }
-    catch(error){
+    }catch(error){
         //llamada a bbdd
         return resp.status(500).json({
             ok: false,
@@ -90,20 +106,23 @@ export const updateProduct = async (req, resp)=> {
 };
 
 export const deleteProductById = async (req, resp) => {
-    try {
-        productModel.deleteAProductsById(); 
-        //{id:1, nombre:'producto1', descripcion:'descripción de producto'}
-        //{llama la bbdd y le solicita un producto por id}        
-        const existe = false;
-        if (existe) {
-            return resp.status(401).json({
+    try {        
+        //{id:1, nombre:'producto1', descripcion:'descripción de producto'} 
+        //{llama la bbdd y le solicita un producto por id}  
+        const {id} = req.params;
+        const productoEliminado = await productModel.deleteProductById(id);
+        
+        if (!productoEliminado) {
+            return resp.status(404).json({
                 ok: false,
-                msg:'El producto no existe...'
+                msg: 'El producto no existe...'
             });
         }
+
         return resp.status(200).json ({
             ok: true,
-            msg: 'eliminando un producto...'
+            msg: 'eliminando un producto...',
+            data: productoEliminado
         });
     }
     catch (error){

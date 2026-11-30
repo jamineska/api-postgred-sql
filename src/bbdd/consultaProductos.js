@@ -1,21 +1,19 @@
 export const productosQueries = {
     getAllProducts: `SELECT* FROM productos ORDER BY ID ASC`,
 
-    getAProductsById: `SELECT FROM producto
+    getAProductsById: `SELECT* FROM productos
                     WHERE id =$1`,
 
-    creatAProducts: `INSERT INTO producto (nombre, descripcion)
+    creatAProducts: `INSERT INTO productos (nombre, descripcion)
                     VALUES ($1, $2)
                     RETURNING*`,
 
-    updateAProducts: `UP DATE productos
-                    SET (nombre, descripcion)
-                    VALUES ($1, $2)
+    updateAProducts: `UPDATE productos
+                    SET nombre = $1, descripcion = $2
                     WHERE id = $3
                     RETURNING*`,
 
-    deleteAProductsById: `DELETE FROM producto
+    deleteAProductsById: `DELETE FROM productos
                         WHERE id = $1
                         RETURNING *`,
-};
 };

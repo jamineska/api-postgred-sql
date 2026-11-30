@@ -1,5 +1,5 @@
 import { productosQueries } from "../bbdd/consultaProductos.js";
-import pool from "../config/pgConnect.js";
+import {pool} from "../config/pgConnect.js";
 
 
 export const productModel = {
@@ -17,11 +17,11 @@ export const productModel = {
     },
 
     //getAServiceById
-    async  findProductById() {
+    async  findProductById(id) {
         try {
             const query = productosQueries.getAProductsById;
-            const result = await pool.query (query);
-            return result.rows; // Devuelve un registro
+            const result = await pool.query (query,[id]);
+            return result.rows[0]; // Devuelve un registro
   
         } catch (error) {
             console.log(error)
@@ -35,7 +35,7 @@ export const productModel = {
             const query = productosQueries.creatAProducts;
             const values = [nombre, descripcion];
             const result = await pool.query (query, values);
-            return result.rows[0]; // Devuelve los registros recien creados
+            return result.rows[0]; // Devuelve producto recien creado
   
         } catch (error) {
             console.log(error)
@@ -44,10 +44,10 @@ export const productModel = {
     },
 
     //updateAService
-    async updateById (nombre, descripcion) {
+    async updateById (id, nombre, descripcion) {
         try {
             const query = productosQueries.updateAProducts;
-            const values = [nombre, descripcion];
+            const values = [nombre, descripcion, id];
             const result = await pool.query (query, values);
             return result.rows[0] || null; // Devuelve el registro cambiado o nulo si ya existe
   
