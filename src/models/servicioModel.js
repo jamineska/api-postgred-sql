@@ -1,5 +1,6 @@
-import { servicioQueries } from "../bbdd/consultaServicios.js";
 import {pool} from "../config/pgConnect.js";
+import { servicioQueries } from "../bbdd/consultaServicios.js";
+
 
 export const servicioModel = {
     //getAllService
@@ -7,7 +8,7 @@ export const servicioModel = {
         try {
             const query = servicioQueries.getAllService;
             const result = await pool.query (query);
-            return result.rows; // Devuelve el array con los registros
+            return result.rows; // Devuelve el array con todos los registros
   
         } catch (error) {
             console.log(error)
